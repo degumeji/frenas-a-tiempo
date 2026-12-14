@@ -7,35 +7,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header class="titulo">
-    <p class="insert">FISICA FIS220 · SIMULADOR DE FRENADO</p>
-    <h1>¿FRENAS A <span>TIEMPO</span>?</h1>
-    <p class="sub">Dos pilotos, la misma velocidad: uno en <b class="t-seca">VIA SECA</b> y otro bajo la <b class="t-mojada">LLUVIA</b>.
-      ¿Alcanzan a frenar antes del obstáculo?</p>
-  </header>
-
-  <main>
+<div class="app">
+  <header class="barra-sup">
+    <div class="titulo">
+      <h1>¿FRENAS A <span>TIEMPO</span>?</h1>
+      <p class="sub">Simulador de frenado · <b class="t-seca">VIA SECA</b> vs <b class="t-mojada">LLUVIA</b> · Física FIS220</p>
+    </div>
     <form id="form" class="card controles" novalidate>
       <label>VELOCIDAD <b id="kmhTxt">80 km/h</b>
         <input id="kmh" type="range" min="1" max="200" value="80">
       </label>
       <label>REACCION (s)
-        <input id="t" type="number" min="0.1" max="3" step="0.05" value="1" inputmode="decimal">
-        <small>¿No lo sabes? Usa 1 s</small>
+        <input id="t" type="number" min="0.1" max="3" step="0.05" value="1" inputmode="decimal" title="¿No lo sabes? Usa 1 s">
       </label>
       <label>OBSTACULO (m)
-        <input id="obs" type="number" min="1" max="500" step="1" value="50" inputmode="numeric">
-        <small>Vacío = sin obstáculo</small>
+        <input id="obs" type="number" min="1" max="500" step="1" value="50" inputmode="numeric" title="Vacío = sin obstáculo">
       </label>
       <div class="botones"><button id="btn" type="submit">▶ START</button>
         <button id="sonido" type="button" aria-label="Silenciar sonido">🔊</button></div>
       <p id="error" role="alert"></p>
     </form>
+  </header>
 
-    <section class="card pantalla">
+  <main class="tablero">
+    <div class="col-izq">
+    <section class="card pantalla area-juego">
       <div class="escena">
         <canvas id="pista" aria-label="Simulación de dos autos frenando, en vía seca y mojada"></canvas>
         <div id="overlay" class="overlay oculto" aria-live="polite">
@@ -61,24 +60,28 @@
         </div>
       </div>
     </section>
-
-    <section class="calculos">
-      <div class="card consola seca"><h3>&gt; CALCULO EN VIVO · P1 SECA</h3><pre id="calc-seca"></pre></div>
-      <div class="card consola mojada"><h3>&gt; CALCULO EN VIVO · P2 MOJADA</h3><pre id="calc-mojada"></pre></div>
+    <section class="area-graficas">
+      <div class="card grafica"><h3>Posicion vs tiempo</h3><canvas id="gx"></canvas></div>
+      <div class="card grafica"><h3>Velocidad vs tiempo</h3><canvas id="gv"></canvas></div>
     </section>
-
-    <section class="resultados">
+    </div>
+    <div class="col-der">
+    <section class="area-consolas">
+      <div class="card consola seca"><h3>&gt; EN VIVO · P1 SECA</h3><pre id="calc-seca"></pre></div>
+      <div class="card consola mojada"><h3>&gt; EN VIVO · P2 MOJADA</h3><pre id="calc-mojada"></pre></div>
+    </section>
+    <section class="area-resultados">
       <article class="card res" id="res-seca"></article>
       <article class="card res" id="res-mojada"></article>
     </section>
+    </div>
 
-    <section class="graficas">
-      <div class="card"><h3>Posicion vs tiempo</h3><canvas id="gx"></canvas></div>
-      <div class="card"><h3>Velocidad vs tiempo</h3><canvas id="gv"></canvas></div>
-    </section>
 
+
+
+
+    <section class="area-info">
     <!-- TAREAS (Segura): completar los TODO 7, 8 y 9 de este archivo. -->
-
     <section class="card formulas">
       <h3>La fisica detras</h3>
       <!-- TODO 7: explicar en 2 o 3 líneas las fórmulas de la app (reacción MRU, frenado MRUV, total y choque)
@@ -86,17 +89,25 @@
       <p>(Por completar)</p>
       <p class="origen" id="origen"></p>
     </section>
-
-    <!-- TODO 8: agregar una sección (card) "Consejos de seguridad" con 3 consejos cortos para conductores,
-         basados en los resultados de la app. Usen <section class="card consejos"> con un <h3> y una lista <ul>. -->
+    <!-- TODO 8: agregar aquí una sección "Consejos de seguridad" con 3 consejos cortos para conductores.
+         Usen <section class="card consejos"> con un <h3> y una lista <ul> (ya tiene estilos en css/estilos.css). -->
+    </section>
   </main>
 
   <!-- TODO 9: agregar al pie los nombres de los integrantes del curso. -->
   <footer>Proyecto de Aula · Física FIS220 · Tecnológico Universitario Argos · Ordinario II 2026</footer>
+</div>
 
-  <script src="config.js"></script>
-  <script src="fisica.js"></script>
-  <script src="sonido.js"></script>
-  <script src="app.js"></script>
+  <!-- El orden importa: cada archivo usa lo que definen los anteriores -->
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/fisica.js"></script>
+  <script src="js/sonido.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/pista.js"></script>
+  <script src="js/consola.js"></script>
+  <script src="js/graficas.js"></script>
+  <script src="js/pantallas.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

@@ -26,11 +26,19 @@ frenas-a-tiempo/
 │   ├── test_fisica.py      ← casos de prueba (los mismos del primer avance)
 │   └── requirements.txt
 ├── frontend/               ← lo que ve el usuario (GitHub Pages)
-│   ├── index.html          ← la pantalla
-│   ├── estilos.css         ← el diseño
-│   ├── app.js              ← anima los autos y dibuja las gráficas
-│   ├── fisica.js           ← copia de fisica.py en JavaScript (respaldo si el servidor no responde)
-│   └── config.js           ← dirección del backend (API_URL)
+│   ├── index.html          ← la pantalla (estructura)
+│   ├── css/estilos.css     ← el diseño retro
+│   └── js/                 ← la programación, un archivo por tarea:
+│       ├── config.js       ← dirección del backend (API_URL)
+│       ├── util.js         ← funciones compartidas
+│       ├── fisica.js       ← copia de fisica.py en JavaScript (respaldo si el servidor no responde)
+│       ├── datos.js        ← lee el formulario y llama al backend
+│       ├── pista.js        ← dibuja la pista y los autos en pixel art
+│       ├── consola.js      ← HUD y cálculo en vivo
+│       ├── graficas.js     ← gráficas x–t y v–t
+│       ├── pantallas.js    ← resultados, carga, cuenta regresiva y final
+│       ├── sonido.js       ← efectos de sonido retro (Web Audio)
+│       └── app.js          ← programa principal: une todo
 └── render.yaml             ← configuración para publicar el backend en Render
 ```
 
@@ -50,13 +58,13 @@ uvicorn main:app --reload        # abre http://127.0.0.1:8000/docs para probar l
 ```
 
 **Frontend:** abre `frontend/index.html` en el navegador (doble clic). Para que use tu backend local,
-cambia en `frontend/config.js`:  `const API_URL = "http://127.0.0.1:8000";`
+cambia en `frontend/js/config.js`:  `const API_URL = "http://127.0.0.1:8000";`
 
 ## Publicar
 
 - **Frontend:** se publica solo en GitHub Pages cada vez que se sube un cambio a `main` (ver pestaña *Actions*).
 - **Backend:** en [render.com](https://render.com) → *New* → *Blueprint* → elegir este repositorio. Copiar la
-  dirección que da Render (ej. `https://frenas-a-tiempo-api.onrender.com`) en `frontend/config.js`.
+  dirección que da Render (ej. `https://frenas-a-tiempo-api.onrender.com`) en `frontend/js/config.js`.
 
 ## Para los estudiantes
 

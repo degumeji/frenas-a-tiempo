@@ -100,22 +100,22 @@ En `/docs` puedes probar la API con el botón **Try it out**.
 | 1 | `backend/fisica.py` | Distancia de frenado: `d2 = v² / (2·a)` |
 | 2 | `backend/fisica.py` | Instante en que se detiene: `t_fin = t + v / a` |
 | 3 | `backend/fisica.py` | Velocidad de choque: `vi = √(v² − 2·a·(obstáculo − d1))` y `t_fin = t + (v − vi)/a` |
-| 1–3 | `frontend/fisica.js` | Copiar la misma lógica en JavaScript (`Math.sqrt`, `Math.max`) |
+| 1–3 | `frontend/js/fisica.js` | Copiar la misma lógica en JavaScript (`Math.sqrt`, `Math.max`) |
 
 **¿Cómo sé que está bien?** `pytest -q` dice `3 passed`, y en la app a 60 km/h, vía seca, sale **Total 36,5 m**.
 Ojo: en Python la potencia es `v ** 2` o `v * v` (no `v^2`).
 
-### 📈 Toledo — Validaciones, gráfica y resultados (`frontend/app.js`)
+### 📈 Toledo — Validaciones, gráfica y resultados (carpeta `frontend/js/`)
 | TODO | Qué hacer |
 |---|---|
-| 4 | Validar el tiempo de reacción (0,1 a 3 s) y el obstáculo (1 a 500 m). Copia el modelo de la velocidad. |
-| 5 | Dibujar la gráfica **velocidad–tiempo** (una línea, igual a la de posición pero con `"v"`). |
-| 6 | Mostrar el veredicto: "💥 Choca a __ km/h" o "✔ Se detiene a __ m del obstáculo". |
+| 4 (`js/datos.js`) | Validar el tiempo de reacción (0,1 a 3 s) y el obstáculo (1 a 500 m). Copia el modelo de la velocidad. |
+| 5 (`js/app.js`) | Dibujar la gráfica **velocidad–tiempo** (una línea, igual a la de posición pero con `"v"`). |
+| 6 (`js/pantallas.js`) | Mostrar el veredicto: "💥 Choca a __ km/h" o "✔ Se detiene a __ m del obstáculo". |
 
 **¿Cómo sé que está bien?** Con 80 km/h y obstáculo a 50 m: vía seca **choca a 37 km/h**, mojada **a 59 km/h**.
 Con tiempo de reacción 5 debe salir un mensaje de error.
 
-### 🎨 Segura — Pantalla y contenido (`frontend/index.html` y `frontend/estilos.css`)
+### 🎨 Segura — Pantalla y contenido (`frontend/index.html` y `frontend/css/estilos.css`)
 | TODO | Qué hacer |
 |---|---|
 | 7 | Escribir "La física detrás": fórmulas de reacción, frenado, total y choque. |
@@ -132,11 +132,11 @@ extra de esta lista y avísala en Classroom (para que no la repitan dos personas
 | Extra | Archivo | Idea |
 |---|---|---|
 | E1 | `backend/test_fisica.py` | Agregar 2 pruebas nuevas (ej. 120 km/h vía seca = 112,7 m) |
-| E2 | `frontend/app.js` | Botón "Repetir" y opción de animación en cámara lenta (x0,5) |
-| E3 | `frontend/sonido.js` | Música de fondo chiptune durante la carrera (usa `tono()` como modelo) |
-| E4 | `frontend/index.html` + `app.js` | Tabla automática con la distancia total para 30, 50, 80, 100 y 120 km/h |
-| E5 | `frontend/app.js` | Botón "Compartir resultado" que copie un texto como: *"A 80 km/h con lluvia necesito 84 m para frenar"* |
-| E6 | `frontend/estilos.css` | Modo claro / oscuro y revisión completa en celular |
+| E2 | `frontend/js/app.js` | Botón "Repetir" y opción de animación en cámara lenta (x0,5) |
+| E3 | `frontend/js/sonido.js` | Música de fondo chiptune durante la carrera (usa `tono()` como modelo) |
+| E4 | `frontend/index.html` + `js/pantallas.js` | Tabla automática con la distancia total para 30, 50, 80, 100 y 120 km/h |
+| E5 | `frontend/js/pantallas.js` | Botón "Compartir resultado" que copie un texto como: *"A 80 km/h con lluvia necesito 84 m para frenar"* |
+| E6 | `frontend/css/estilos.css` | Modo claro / oscuro y revisión completa en celular |
 
 ---
 
