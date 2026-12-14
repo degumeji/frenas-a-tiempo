@@ -133,7 +133,7 @@ extra de esta lista y avísala en Classroom (para que no la repitan dos personas
 |---|---|---|
 | E1 | `backend/test_fisica.py` | Agregar 2 pruebas nuevas (ej. 120 km/h vía seca = 112,7 m) |
 | E2 | `frontend/app.js` | Botón "Repetir" y opción de animación en cámara lenta (x0,5) |
-| E3 | `frontend/app.js` | Sonido corto al frenar y al chocar |
+| E3 | `frontend/sonido.js` | Música de fondo chiptune durante la carrera (usa `tono()` como modelo) |
 | E4 | `frontend/index.html` + `app.js` | Tabla automática con la distancia total para 30, 50, 80, 100 y 120 km/h |
 | E5 | `frontend/app.js` | Botón "Compartir resultado" que copie un texto como: *"A 80 km/h con lluvia necesito 84 m para frenar"* |
 | E6 | `frontend/estilos.css` | Modo claro / oscuro y revisión completa en celular |

@@ -30,7 +30,8 @@
         <input id="obs" type="number" min="1" max="500" step="1" value="50" inputmode="numeric">
         <small>Vacío = sin obstáculo</small>
       </label>
-      <button id="btn" type="submit">▶ START</button>
+      <div class="botones"><button id="btn" type="submit">▶ START</button>
+        <button id="sonido" type="button" aria-label="Silenciar sonido">🔊</button></div>
       <p id="error" role="alert"></p>
     </form>
 
@@ -95,6 +96,7 @@
 
   <script src="config.js"></script>
   <script src="fisica.js"></script>
+  <script src="sonido.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

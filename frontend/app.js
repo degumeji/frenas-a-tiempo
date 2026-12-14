@@ -250,11 +250,15 @@ async function cargar(promesa) {   // también tapa la espera si el servidor gra
   return res;
 }
 async function cuentaRegresiva() {
-  for (const n of QUIETO ? ["GO!"] : ["READY?", "3", "2", "1", "GO!"]) { pantalla("cuenta", n); await esperar(n === "READY?" ? 700 : 450); }
+  for (const n of QUIETO ? ["GO!"] : ["READY?", "3", "2", "1", "GO!"]) {
+    pantalla("cuenta", n); if (n !== "READY?") Sonido.pip(n === "GO!");
+    await esperar(n === "READY?" ? 700 : 450);
+  }
   pantalla("oculto");
 }
 function final(res, obs) {
   const s = res.seca, m = res.mojada;
+  Sonido.pararMotor(); (s.choca || m.choca ? Sonido.derrota : Sonido.victoria)();
   if (obs == null) return pantalla("fin", "PRUEBA COMPLETADA", `Seca: ${fmt(s.total)} m · Mojada: ${fmt(m.total)} m`);
   if (!s.choca && !m.choca) return pantalla("fin", "★ STAGE CLEAR ★", "¡Los dos pilotos frenaron a tiempo!");
   if (s.choca && m.choca) return pantalla("fin", "GAME OVER", "Ninguno alcanzó a frenar: ¡baja la velocidad!");
@@ -273,10 +277,16 @@ function animar(res, obs) {
   cancelAnimationFrame(animacion);
   const tFin = Math.max(res.seca.t_fin, res.mojada.t_fin), fin = tFin + 1.4;  // +1,4 s para ver la explosión
   if (FIJO !== null) { cuadro(res, obs, Math.min(Number(FIJO), fin)); if (Number(FIJO) >= tFin) final(res, obs); return; }
-  const inicio = performance.now();
+  const inicio = performance.now(), sonado = new Set();
   const paso = (ahora) => {
     const tt = Math.min(Math.max(ahora - inicio, 0) / 1000, fin);  // tiempo real: 1 s de pantalla = 1 s de física
     cuadro(res, obs, tt);
+    VIAS.forEach((v) => {                                          // efectos: una vez por auto
+      const r = res[v], frena = tt > tReaccion(r) && !(r.choca && r.obstaculo <= r.d1);
+      if (frena && !sonado.has(v)) { sonado.add(v); Sonido.freno(); }
+      if (r.choca && tt >= r.t_fin && !sonado.has(v + "💥")) { sonado.add(v + "💥"); Sonido.choque(); }
+    });
+    if (tt < tFin) Sonido.motor(Math.max(...VIAS.map((v) => estadoEn(res[v], tt).v)) * 3.6);
     if (tt >= tFin && !$("#overlay").classList.contains("fin")) final(res, obs);
     animacion = tt < fin ? requestAnimationFrame(paso) : null;
   };
@@ -286,6 +296,7 @@ function animar(res, obs) {
 let ultimo = null;
 async function simular(ev) {
   ev?.preventDefault();
+  if (ev) Sonido.iniciar();                                        // el navegador exige un clic para sonar
   const p = leerFormulario();
   $("#error").textContent = typeof p === "string" ? p : "";
   if (typeof p === "string") return;
@@ -305,6 +316,7 @@ async function simular(ev) {
 }
 
 $("#form").addEventListener("submit", simular);
+$("#sonido").addEventListener("click", (e) => { Sonido.iniciar(); e.target.textContent = Sonido.alternar() ? "🔊" : "🔇"; });
 $("#kmh").addEventListener("input", () => ($("#kmhTxt").textContent = `${$("#kmh").value} km/h`));
 window.addEventListener("resize", () => ultimo && !animacion && cuadro(ultimo.res, ultimo.obs, FIJO ?? 99));
 document.fonts.load('8px "Press Start 2P"').finally(simular);
