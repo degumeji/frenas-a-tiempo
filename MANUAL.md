@@ -124,6 +124,20 @@ Con tiempo de reacción 5 debe salir un mensaje de error.
 
 Extra opcional: mejorar colores, revisar que se vea bien en el celular (en el navegador: F12 → ícono de celular).
 
+### ➕ ¿Quieres sumarte? (voluntarios del paralelo)
+Cualquier compañero del curso puede aportar. Pasos: 1) envía tu usuario de GitHub al docente, 2) elige **una** tarea
+extra de esta lista y avísala en Classroom (para que no la repitan dos personas), 3) trabaja en tu rama
+(ej. `perez-sonido`) y entrega con un Pull Request como todos.
+
+| Extra | Archivo | Idea |
+|---|---|---|
+| E1 | `backend/test_fisica.py` | Agregar 2 pruebas nuevas (ej. 120 km/h vía seca = 112,7 m) |
+| E2 | `frontend/app.js` | Botón "Repetir" y opción de animación en cámara lenta (x0,5) |
+| E3 | `frontend/app.js` | Sonido corto al frenar y al chocar |
+| E4 | `frontend/index.html` + `app.js` | Tabla automática con la distancia total para 30, 50, 80, 100 y 120 km/h |
+| E5 | `frontend/app.js` | Botón "Compartir resultado" que copie un texto como: *"A 80 km/h con lluvia necesito 84 m para frenar"* |
+| E6 | `frontend/estilos.css` | Modo claro / oscuro y revisión completa en celular |
+
 ---
 
 ## 7. Guardar y subir tu trabajo
