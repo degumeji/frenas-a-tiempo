@@ -4,34 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>¿Frenas a tiempo?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <h1>¿Frenas a <span>tiempo</span>?</h1>
-    <p>Simula tu frenada en vía seca y mojada, y descubre si alcanzas a detenerte antes del obstáculo.</p>
+  <header class="titulo">
+    <p class="insert">FISICA FIS220 · SIMULADOR DE FRENADO</p>
+    <h1>¿FRENAS A <span>TIEMPO</span>?</h1>
+    <p class="sub">Dos pilotos, la misma velocidad: uno en <b class="t-seca">VIA SECA</b> y otro bajo la <b class="t-mojada">LLUVIA</b>.
+      ¿Alcanzan a frenar antes del obstáculo?</p>
   </header>
 
   <main>
     <form id="form" class="card controles" novalidate>
-      <label>Velocidad <b id="kmhTxt">80 km/h</b>
+      <label>VELOCIDAD <b id="kmhTxt">80 km/h</b>
         <input id="kmh" type="range" min="1" max="200" value="80">
       </label>
-      <label>Tiempo de reacción (s)
+      <label>REACCION (s)
         <input id="t" type="number" min="0.1" max="3" step="0.05" value="1" inputmode="decimal">
-        <small>¿No lo sabes? Usa 1 s (conductor normal)</small>
+        <small>¿No lo sabes? Usa 1 s</small>
       </label>
-      <label>Obstáculo a (m)
+      <label>OBSTACULO (m)
         <input id="obs" type="number" min="1" max="500" step="1" value="50" inputmode="numeric">
-        <small>Déjalo vacío si no hay obstáculo</small>
+        <small>Vacío = sin obstáculo</small>
       </label>
-      <button id="btn" type="submit">▶ Simular</button>
+      <button id="btn" type="submit">▶ START</button>
       <p id="error" role="alert"></p>
     </form>
 
-    <section class="card">
-      <canvas id="pista" aria-label="Simulación de dos autos frenando"></canvas>
-      <div class="leyenda"><span class="zona r"></span> reacción (aún no frena) <span class="zona f"></span> frenando</div>
+    <section class="card pantalla">
+      <div class="escena">
+        <canvas id="pista" aria-label="Simulación de dos autos frenando, en vía seca y mojada"></canvas>
+        <div id="overlay" class="overlay oculto" aria-live="polite">
+          <div class="ov-caja">
+            <p id="ov-titulo"></p>
+            <p id="ov-texto"></p>
+            <div class="ov-barra"><span id="ov-prog"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud-fila seca">
+          <span class="hud-nombre">P1 · SECA</span>
+          <span class="hud-fase" id="fase-seca">LISTO</span>
+          <div class="barra"><span id="barra-seca"></span></div>
+          <span class="hud-vel" id="vel-seca">0 km/h</span>
+        </div>
+        <div class="hud-fila mojada">
+          <span class="hud-nombre">P2 · MOJADA</span>
+          <span class="hud-fase" id="fase-mojada">LISTO</span>
+          <div class="barra"><span id="barra-mojada"></span></div>
+          <span class="hud-vel" id="vel-mojada">0 km/h</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculos">
+      <div class="card consola seca"><h3>&gt; CALCULO EN VIVO · P1 SECA</h3><pre id="calc-seca"></pre></div>
+      <div class="card consola mojada"><h3>&gt; CALCULO EN VIVO · P2 MOJADA</h3><pre id="calc-mojada"></pre></div>
     </section>
 
     <section class="resultados">
@@ -40,14 +72,14 @@
     </section>
 
     <section class="graficas">
-      <div class="card"><h3>Posición vs tiempo</h3><canvas id="gx"></canvas></div>
+      <div class="card"><h3>Posicion vs tiempo</h3><canvas id="gx"></canvas></div>
       <div class="card"><h3>Velocidad vs tiempo</h3><canvas id="gv"></canvas></div>
     </section>
 
     <!-- TAREAS (Segura): completar los TODO 7, 8 y 9 de este archivo. -->
 
     <section class="card formulas">
-      <h3>La física detrás</h3>
+      <h3>La fisica detras</h3>
       <!-- TODO 7: explicar en 2 o 3 líneas las fórmulas de la app (reacción MRU, frenado MRUV, total y choque)
            y los valores de a (seca 7 m/s², mojada 4 m/s²). Pueden usar <b>, <sub> y d₁ / d₂. -->
       <p>(Por completar)</p>
@@ -55,7 +87,7 @@
     </section>
 
     <!-- TODO 8: agregar una sección (card) "Consejos de seguridad" con 3 consejos cortos para conductores,
-         basados en los resultados de la app (ej.: con lluvia, aumentar la distancia con el auto de adelante). -->
+         basados en los resultados de la app. Usen <section class="card consejos"> con un <h3> y una lista <ul>. -->
   </main>
 
   <!-- TODO 9: agregar al pie los nombres de los integrantes del curso. -->
