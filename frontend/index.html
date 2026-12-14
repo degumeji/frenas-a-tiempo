@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Frenas a tiempo?</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>¿Frenas a <span>tiempo</span>?</h1>
+    <p>Simula tu frenada en vía seca y mojada, y descubre si alcanzas a detenerte antes del obstáculo.</p>
+  </header>
+
+  <main>
+    <form id="form" class="card controles" novalidate>
+      <label>Velocidad <b id="kmhTxt">80 km/h</b>
+        <input id="kmh" type="range" min="1" max="200" value="80">
+      </label>
+      <label>Tiempo de reacción (s)
+        <input id="t" type="number" min="0.1" max="3" step="0.05" value="1" inputmode="decimal">
+        <small>¿No lo sabes? Usa 1 s (conductor normal)</small>
+      </label>
+      <label>Obstáculo a (m)
+        <input id="obs" type="number" min="1" max="500" step="1" value="50" inputmode="numeric">
+        <small>Déjalo vacío si no hay obstáculo</small>
+      </label>
+      <button id="btn" type="submit">▶ Simular</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section class="card">
+      <canvas id="pista" aria-label="Simulación de dos autos frenando"></canvas>
+      <div class="leyenda"><span class="zona r"></span> reacción (aún no frena) <span class="zona f"></span> frenando</div>
+    </section>
+
+    <section class="resultados">
+      <article class="card res" id="res-seca"></article>
+      <article class="card res" id="res-mojada"></article>
+    </section>
+
+    <section class="graficas">
+      <div class="card"><h3>Posición vs tiempo</h3><canvas id="gx"></canvas></div>
+      <div class="card"><h3>Velocidad vs tiempo</h3><canvas id="gv"></canvas></div>
+    </section>
+
+    <!-- TAREAS (Segura): completar los TODO 7, 8 y 9 de este archivo. -->
+
+    <section class="card formulas">
+      <h3>La física detrás</h3>
+      <!-- TODO 7: explicar en 2 o 3 líneas las fórmulas de la app (reacción MRU, frenado MRUV, total y choque)
+           y los valores de a (seca 7 m/s², mojada 4 m/s²). Pueden usar <b>, <sub> y d₁ / d₂. -->
+      <p>(Por completar)</p>
+      <p class="origen" id="origen"></p>
+    </section>
+
+    <!-- TODO 8: agregar una sección (card) "Consejos de seguridad" con 3 consejos cortos para conductores,
+         basados en los resultados de la app (ej.: con lluvia, aumentar la distancia con el auto de adelante). -->
+  </main>
+
+  <!-- TODO 9: agregar al pie los nombres de los integrantes del curso. -->
+  <footer>Proyecto de Aula · Física FIS220 · Tecnológico Universitario Argos · Ordinario II 2026</footer>
+
+  <script src="config.js"></script>
+  <script src="fisica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

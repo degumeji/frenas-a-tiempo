@@ -1,0 +1,12 @@
+# Despliegue del backend en Render (gratis): New → Blueprint → elegir este repositorio.
+services:
+  - type: web
+    name: frenas-a-tiempo-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
