@@ -3,9 +3,11 @@
 function tarjeta(r) {
   const nombre = r.via === "seca" ? "P1 · VIA SECA" : "P2 · VIA MOJADA";
   let veredicto = `<p class="veredicto ok">Distancia para detenerse: ${fmt(r.total)} m</p>`;
-  // TODO 6: si hay obstáculo (r.obstaculo != null), cambiar el veredicto:
-  //   - si r.choca:  <p class="veredicto mal">💥 Choca a ___ km/h</p>         (usar r.v_impacto_kmh)
-  //   - si no:       <p class="veredicto ok">✔ Se detiene a ___ m del obstáculo</p>  (usar r.margen)
+  if (r.obstaculo !== null) {
+    veredicto = r.choca
+      ? `<p class="veredicto mal">💥 Choca a ${fmt(r.v_impacto_kmh)} km/h</p>`
+      : `<p class="veredicto ok">✓ Se detiene a ${fmt(r.margen)} m del obstáculo</p>`;
+  }
   return `<h3>${nombre}<small>a = ${r.a} m/s²</small></h3>
     <div class="cifras">
       <div><span>Reacción d₁</span><strong>${fmt(r.d1)} m</strong></div>
