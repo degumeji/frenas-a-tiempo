@@ -5,9 +5,8 @@ function leerFormulario() {
   const t = $("#t").value === "" ? 1 : Number($("#t").value);
   const obs = $("#obs").value === "" ? null : Number($("#obs").value);
   if (!(kmh >= 1 && kmh <= 200)) return "Ingrese una velocidad entre 1 y 200 km/h";
-  // TODO 4: validar también el tiempo de reacción (0,1 a 3 s) y el obstáculo (1 a 500 m, o vacío).
-  //         Usen como modelo la línea de la velocidad. Mensajes sugeridos:
-  //         "El tiempo de reacción debe estar entre 0,1 y 3 s"  ·  "El obstáculo debe estar entre 1 y 500 m"
+  if (!(t >= 0.1 && t <= 3)) return "El tiempo de reacción debe estar entre 0,1 y 3 s";
+  if (obs !== null && !(obs >= 1 && obs <= 500)) return "El obstáculo debe estar entre 1 y 500 m";
   return { kmh, t, obs };
 }
 
