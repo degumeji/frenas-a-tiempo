@@ -1,4 +1,3 @@
-// TAREA (Toledo): TODO 4 en este archivo.
 // Datos: lee el formulario y pide los cálculos (backend Python o, si no responde, fisica.js).
 function leerFormulario() {
   const kmh = Number($("#kmh").value);

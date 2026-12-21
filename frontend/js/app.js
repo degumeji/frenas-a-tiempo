@@ -1,12 +1,9 @@
-// TAREA (Toledo): TODO 5 en este archivo.
 // Programa principal: une todo y controla la animación.
 function cuadro(res, obs, tt) {
   dibujarPista(res, obs, tt);
   VIAS.forEach((v) => hud(res[v], tt));
-grafica($("#gx"), res, "x", tt, "posición (m)", obs);
-  grafica($("#gv"), res, "v", tt, "velocidad (km/h)"); 
-  // TODO 5: dibujar la gráfica de VELOCIDAD vs tiempo en el canvas #gv, igual que la de posición de arriba,
-  //         pero con la clave "v" y la etiqueta "velocidad (km/h)" (sin obstáculo).
+  grafica($("#gx"), res, "x", tt, "posición (m)", obs);
+  grafica($("#gv"), res, "v", tt, "velocidad (km/h)");
 }
 function animar(res, obs) {
   cancelAnimationFrame(animacion);

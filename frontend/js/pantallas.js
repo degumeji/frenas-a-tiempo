@@ -1,4 +1,3 @@
-// TAREA (Toledo): TODO 6 en este archivo.
 // Tarjetas de resultados y pantallas del juego: carga, cuenta regresiva y final.
 function tarjeta(r) {
   const nombre = r.via === "seca" ? "P1 · VIA SECA" : "P2 · VIA MOJADA";
